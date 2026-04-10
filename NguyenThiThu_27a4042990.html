@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập Java</title>
+</head>
+<body>
+    <script>
+        function checkPassword() {
+            
+            for ( ; ; ) { 
+                let password = prompt("Vui lòng nhập mật khẩu:");
+
+            
+                if (password === null) break;
+
+                const isLongEnough = password.length >= 8;
+                const hasUpper = /[A-Z]/.test(password);
+                const hasLower = /[a-z]/.test(password);
+                const hasNumber = /[0-9]/.test(password);
+                const hasSpecial = /[@#$!%^&*]/.test(password);
+
+                if (!isLongEnough) {
+                    alert("Lỗi: Ít nhất 8 ký tự.");
+                } else if (!hasUpper) {
+                    alert("Lỗi: Thiếu chữ cái viết hoa (A-Z).");
+                } else if (!hasLower) {
+                    alert("Lỗi: Thiếu chữ cái viết thường (a-z).");
+                } else if (!hasNumber) {
+                    alert("Lỗi: Thiếu chữ số (0-9).");
+                } else if (!hasSpecial) {
+                    alert("Lỗi: Thiếu ký tự đặc biệt (@, #, $, %...).");
+                } else {
+                    
+                    let strength = "";
+                    if (password.length >= 12) {
+                        strength = "Mạnh";
+                    } else if (password.length > 8) {
+                        strength = "Trung bình";
+                    } else {
+                        strength = "Yếu";
+                    }
+
+                    alert("Mật khẩu hợp lệ!\nĐộ mạnh: " + strength);
+                    break; 
+                }
+            }
+        }
+
+        checkPassword();
+    </script>
+</body>
+</html>
